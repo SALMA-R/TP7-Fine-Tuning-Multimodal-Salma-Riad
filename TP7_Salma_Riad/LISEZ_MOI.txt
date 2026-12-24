@@ -1,0 +1,36 @@
+ACTIVITÉ PRATIQUE N°7 — SALMA RIAD — 5IAD / AIDAPA — EMSI
+=========================================================
+Fine-tuning multimodal et distillation
+
+1. Décompresser cette archive sur votre ordinateur.
+2. Ouvrir https://colab.research.google.com/ et importer TP7_Salma_Riad.ipynb.
+3. Menu Exécution > Modifier le type d'exécution > sélectionner GPU (T4 ou supérieur).
+4. Exécuter la cellule d'installation. Si Colab demande un redémarrage, redémarrer.
+5. Exécuter les cellules suivantes dans l'ordre. Sélectionner factures.zip quand demandé.
+6. Pour un premier essai court, modifier RAPIDE = True avant le chargement des données.
+   Pour le rendu final, conserver RAPIDE = False et relancer toutes les cellules.
+7. Le mode QLORA = True utilise NF4 + LoRA, adapté aux GPU de mémoire limitée ;
+   QLORA = False active LoRA sans quantification, avec besoin accru de VRAM.
+8. Si le GPU est saturé, réduire MAX_PIXELS (par exemple 384 * 28 * 28), puis
+   redémarrer la session et relancer toute l'expérience pour garder la comparaison équitable.
+9. La dernière cellule crée et télécharge resultats.zip ou resultats_essai.zip.
+   Le dossier contient le PDF final, le meilleur adaptateur, les courbes, les prédictions,
+   le tableau comparatif et l'analyse d'erreurs.
+10. Pour tester des factures réellement externes, ajouter des JPG/PNG dans le dossier
+    nouvelles_factures de Colab avant la section 13. Deux exemples du test tenu à l'écart
+    sont également évalués automatiquement.
+
+Le modèle doit être téléchargé depuis Hugging Face lors de la première exécution.
+L'entraînement peut durer longtemps et dépend de la disponibilité du GPU Colab.
+
+Contrôles réalisés dans l'environnement de préparation :
+- Les cellules Python du notebook compilent.
+- Le ZIP fourni a été ouvert et toutes les images référencées ont été vérifiées.
+- 302 annotations brutes : 242 train, 30 validation, 30 test.
+- Deux doublons strictement identiques dans train retirés, soit 300 images uniques :
+  240 train, 30 validation, 30 test. Aucune image ne se trouve dans deux partitions.
+- Tests unitaires de validité JSON et calcul des métriques : réussis.
+- Le rapport PDF préliminaire contient les données vérifiées et la méthodologie.
+- Entraînement GPU et téléchargement des dépendances ML non effectués ici :
+  absence de GPU CUDA et des bibliothèques ML. Les scores avant/après ne sont pas inventés.
+  Le rapport final est généré automatiquement après l'exécution complète.

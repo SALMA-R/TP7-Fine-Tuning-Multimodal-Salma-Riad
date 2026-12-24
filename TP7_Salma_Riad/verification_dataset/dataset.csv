@@ -1,0 +1,4 @@
+Partition,Factures,Articles
+train,240,1133
+validation,30,129
+test,30,143
